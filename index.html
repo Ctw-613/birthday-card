@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>致特别的你 · 生日快乐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Great+Vibes&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+  <!-- 流动玫瑰霞光与香槟金氛围层（告别暗黑，温暖甜美） -->
+  <div class="nebula-layer" aria-hidden="true">
+    <div class="nebula-orb orb-1"></div>
+    <div class="nebula-orb orb-2"></div>
+    <div class="nebula-orb orb-3"></div>
+  </div>
+
+  <!-- 顶部温柔暖光生日小串灯（Fairy Lights，增加喜庆浪漫生日氛围） -->
+  <svg class="fairy-lights-top" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 12 Q240 82 480 20 Q720 88 960 20 Q1200 82 1440 12" stroke="rgba(255,236,204,0.48)" stroke-width="1.8" fill="none"/>
+    <g class="fairy-bulbs">
+      <circle cx="95" cy="38" r="5" fill="#fff6d6"/><circle cx="190" cy="54" r="5.5" fill="#ffd8ea"/>
+      <circle cx="290" cy="52" r="5" fill="#fff0c2"/><circle cx="385" cy="37" r="4.8" fill="#ffe6f2"/>
+      <circle cx="565" cy="39" r="5" fill="#fff6d6"/><circle cx="660" cy="57" r="5.8" fill="#ffd4e8"/>
+      <circle cx="760" cy="57" r="5.5" fill="#fff0c2"/><circle cx="860" cy="39" r="5" fill="#ffe6f2"/>
+      <circle cx="1055" cy="37" r="5" fill="#fff6d6"/><circle cx="1155" cy="52" r="5.5" fill="#ffd8ea"/>
+      <circle cx="1255" cy="54" r="5.2" fill="#fff0c2"/><circle cx="1350" cy="38" r="4.8" fill="#ffe6f2"/>
+    </g>
+  </svg>
+
+  <!-- 第四幕终章：梦幻粉金气球彩旗派对实景背景层（图二） -->
+  <div class="cake-bg-layer" aria-hidden="true"></div>
+
+  <!-- 全屏画布：星光、流星、粉色烟雾、白色亮光+淡粉花瓣3D斜向银河缓缓汇心、飘升心形气球与星尘（无烟花） -->
+  <canvas id="skyCanvas" aria-label="星光与粉色花瓣银河互动画布"></canvas>
+
+  <!-- 顶部极简导航与旋转黑胶控制栏 -->
+  <header class="top-bar">
+    <nav class="step-nav" aria-label="生日惊喜剧情">
+      <button class="step-dot active" data-scene="box" title="旋转木马音乐盒">
+        <span class="dot"></span><span class="label">音乐盒</span>
+      </button>
+      <span class="step-line"></span>
+      <button class="step-dot" data-scene="heart" title="花瓣星河爱心">
+        <span class="dot"></span><span class="label">花瓣心</span>
+      </button>
+      <span class="step-line"></span>
+      <button class="step-dot" data-scene="letter" title="生日贺卡">
+        <span class="dot"></span><span class="label">贺卡</span>
+      </button>
+      <span class="step-line"></span>
+      <button class="step-dot" data-scene="cake" title="天鹅公主蛋糕">
+        <span class="dot"></span><span class="label">蛋糕</span>
+      </button>
+    </nav>
+
+    <div class="top-actions">
+      <button id="btnCustomize" class="icon-btn" title="填写贺卡并生成专属分享链接" aria-label="自己填写贺卡并生成分享链接">
+        <span class="icon">✏️</span>
+        <span class="btn-text">写贺卡</span>
+      </button>
+      <button id="btnMusic" class="icon-btn music-btn" title="播放或暂停生日快乐歌" aria-label="切换生日快乐歌" aria-pressed="false">
+        <span class="vinyl-disc" aria-hidden="true"></span>
+        <span class="btn-text" id="musicLabel">生日快乐歌</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主舞台 -->
+  <main class="stage">
+    <!-- ==================== 第一幕：粉蓝旋转木马音乐盒（发条+木马真实旋转并立即播放生日歌） ==================== -->
+    <section id="scene-box" class="scene active" aria-labelledby="boxTitle">
+      <div class="box-stage-wrap">
+        <p class="eyebrow" id="boxBadge">A SPECIAL BIRTHDAY SURPRISE</p>
+        <h1 class="hero-title" id="boxTitle">
+          送给<span id="boxRecipient">特别的你</span>的旋转木马音乐盒
+        </h1>
+
+        <button id="musicBoxBtn" class="carousel-btn" aria-label="轻触开启旋转木马音乐盒并播放生日快乐歌">
+          <div class="carousel-halo" aria-hidden="true"></div>
+
+          <div class="carousel-notes" aria-hidden="true">
+            <span class="cn n1">♪</span>
+            <span class="cn n2">♫</span>
+            <span class="cn n3">✦</span>
+            <span class="cn n4">♪</span>
+            <span class="cn n5">♫</span>
+            <span class="cn n6">♥</span>
+          </div>
+
+          <div class="carousel-rig">
+            <img class="car-layer car-base" src="assets/carousel-base.png" alt="" draggable="false" />
+            <img class="car-layer car-pillar" src="assets/carousel-pillar.png" alt="" draggable="false" />
+            <span class="mini-cake-flame" aria-hidden="true"></span>
+            <div class="carousel-horses-stage" id="carouselHorsesStage" aria-hidden="true"></div>
+            <img class="car-layer car-canopy" src="assets/carousel-canopy.png" alt="旋转木马生日音乐盒" draggable="false" />
+            <div class="car-key-pivot" aria-hidden="true">
+              <img class="car-key-img" src="assets/carousel-key.png" alt="" draggable="false" />
+            </div>
+          </div>
+
+          <div class="carousel-shadow" aria-hidden="true"></div>
+        </button>
+
+        <p class="box-hint" id="boxHint">✦ 轻触旋转木马或发条，奏响生日快乐歌 ✦</p>
+      </div>
+    </section>
+
+    <!-- ==================== 第二幕：白色亮光 + 淡粉花瓣 3D 斜向银河绕圈 → 缓缓汇集成爱心 ==================== -->
+    <section id="scene-heart" class="scene scene-transparent" aria-live="polite">
+      <div class="heart-overlay-text" id="heartOverlayText">
+        <p class="heart-script" id="heartEnglish">Happy Birthday</p>
+        <p class="heart-name" id="heartRecipient">致特别的你</p>
+        <p class="heart-sub" id="heartSubtitle">满天白光与淡粉花瓣银河，缓缓为你汇成爱心</p>
+      </div>
+    </section>
+
+    <!-- ==================== 第三幕：法式洛可可双面 3D 翻页生日贺卡（图一原图封面 + 同款金丝带玫瑰内页） ==================== -->
+    <section id="scene-letter" class="scene" aria-labelledby="letterGreeting">
+      <div class="flip-card-stage">
+        <div class="flip-card-inner" id="flipCardInner">
+          <!-- 贺卡正面：完整展示图一精美法式生日贺卡原图 -->
+          <div class="card-face card-face-front" id="cardCoverBtn" role="button" tabindex="0" aria-label="轻触翻开生日贺卡阅读祝福信">
+            <img class="card-cover-img" src="assets/birthday-card-cover.jpg" alt="Happy Birthday 法式生日贺卡封面" draggable="false" />
+            <div class="cover-open-pill">
+              <span>✦ 轻触翻开贺卡，读给你的祝福 💌 ✦</span>
+            </div>
+          </div>
+
+          <!-- 贺卡内页：沿用图一金丝带玫瑰边框，中间柔白粉底打字机呈现专属祝福 -->
+          <article class="card-face card-face-back" id="letterCard" aria-live="polite">
+            <div class="card-inside-scroll" id="cardInsideScroll">
+              <h2 class="letter-greeting" id="letterGreeting"></h2>
+              <div class="letter-body" id="letterBody"></div>
+
+              <div class="letter-footer hidden" id="letterFooter">
+                <p class="letter-signature" id="letterSignature"></p>
+                <p class="letter-date" id="letterDate"></p>
+              </div>
+
+              <div class="letter-actions">
+                <button id="btnSkipTyping" class="text-btn hidden">跳过打字动画</button>
+                <div class="action-row hidden" id="letterDoneActions">
+                  <button id="btnRevealCake" class="primary-btn pulse-btn">
+                    <span>迎接双天鹅公主生日蛋糕 🎂</span>
+                  </button>
+                  <button id="btnFlipToCover" class="ghost-btn card-ghost">看看封面</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第四幕：图二粉金派对背景 + 缓缓旋转停下的三层双天鹅公主蛋糕 ==================== -->
+    <section id="scene-cake" class="scene" aria-labelledby="cakeTitle">
+      <div class="cake-showcase">
+        <p class="cake-script" id="cakeEnglish">Happy Birthday</p>
+        <h2 class="section-title cake-main-title" id="cakeTitle">生日快乐，愿你永远闪闪发光</h2>
+        <p class="section-desc cake-sub-desc" id="cakeSubtitle">愿所有的温柔、甜美与浪漫，都如约奔向你 ✨</p>
+
+        <div class="swan-cake-stage" id="cakeStage" title="轻触蛋糕撒落淡粉花瓣与星光">
+          <div class="swan-cake-halo" aria-hidden="true"></div>
+          <div class="cake-fairy-ring" aria-hidden="true"></div>
+
+          <div class="swan-cake-wrap">
+            <img class="swan-cake-img" src="assets/swan-cake.png" alt="三层皇冠双天鹅蝴蝶结公主生日蛋糕" draggable="false" />
+            <span class="live-candle-glow c1" aria-hidden="true"></span>
+            <span class="live-candle-glow c2" aria-hidden="true"></span>
+            <span class="live-candle-glow c3" aria-hidden="true"></span>
+            <span class="live-candle-glow c4" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="action-row cake-actions">
+          <button id="btnBackLetter" class="primary-btn">再看一遍贺卡 💌</button>
+          <button id="btnReplayAll" class="ghost-btn finale-ghost">重温旋转木马 🎠</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 自己填写贺卡 & 生成专属分享链接弹窗（收礼人通过分享链接打开时自动隐藏） -->
+  <div class="editor-modal hidden" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="editor-panel">
+      <div class="editor-header">
+        <h3 id="editorTitle">✏️ 填写专属生日贺卡</h3>
+        <button id="btnCloseEditor" class="editor-close" aria-label="关闭弹窗">✕</button>
+      </div>
+      <p class="editor-tip">填好后点「生成专属分享链接」，发给对方即可直接打开看属于 TA 的生日惊喜（收礼人页面会自动隐藏编辑按钮）。</p>
+
+      <div class="editor-form">
+        <div class="form-row-2">
+          <label class="form-field">
+            <span>寿星昵称</span>
+            <input type="text" id="editName" maxlength="20" placeholder="例如：小樱 / 亲爱的你" />
+          </label>
+          <label class="form-field">
+            <span>贺卡开头称呼（可选）</span>
+            <input type="text" id="editGreeting" maxlength="30" placeholder="留空自动显示「致昵称：」" />
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>贺卡祝福正文（回车换行即可分段）</span>
+          <textarea id="editMessage" rows="5" maxlength="600" placeholder="写下你想对她说的话…"></textarea>
+        </label>
+
+        <div class="form-row-2">
+          <label class="form-field">
+            <span>你的落款</span>
+            <input type="text" id="editSignature" maxlength="30" placeholder="例如：永远祝你开心的 XX" />
+          </label>
+          <label class="form-field">
+            <span>日期 / 小寄语</span>
+            <input type="text" id="editDate" maxlength="36" placeholder="例如：2026.12.25 · 生日快乐" />
+          </label>
+        </div>
+      </div>
+
+      <div class="editor-actions">
+        <button id="btnApplyPreview" class="ghost-btn editor-ghost">套用并预览效果 👀</button>
+        <button id="btnCopyShareLink" class="primary-btn">生成并复制专属链接 🔗</button>
+      </div>
+
+      <div class="share-result hidden" id="shareResult">
+        <p class="share-status" id="shareStatus">✨ 专属礼物链接已生成并复制到剪贴板！发给 TA 即可打开：</p>
+        <div class="share-link-row">
+          <input type="text" id="shareLinkInput" readonly aria-label="专属分享链接" />
+          <button id="btnOpenRecipient" class="mini-copy-btn">收礼视角体验</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 柔和同步歌词栏 -->
+  <div class="lyrics-bar hidden" id="lyricsBar" aria-live="off">
+    <span class="lyrics-note">♪</span>
+    <span class="lyrics-text" id="lyricsText">祝你生日快乐 · Happy Birthday to You</span>
+  </div>
+
+  <!-- 底部轻提示 -->
+  <footer class="bottom-hint" aria-hidden="true">
+    ✨ 滑动屏幕留下星尘 · 愿你永远被温柔与星光包围
+  </footer>
+
+  <!-- 内置生日快乐音频 -->
+  <audio id="bgmAudio" src="./happy-birthday.wav" preload="auto" loop></audio>
+
+  <script src="config.js?v=10"></script>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
